@@ -65,6 +65,9 @@ done
 autoload -Uz promptinit
 promptinit
 
+autoload -Uz compinit
+compinit
+
 autoload bashcompinit
 bashcompinit
 
@@ -154,8 +157,10 @@ fi
 
 # Add Cargo to PATH for stuff related to Rust
 if [ -d $HOME/.cargo ]; then
-    . "$HOME/.cargo/env"
-    export PATH="$PATH:$HOME/.cargo/bin"
+    if [ -s "$HOME/.cargo/env" ]; then
+        . "$HOME/.cargo/env"
+        export PATH="$PATH:$HOME/.cargo/bin"
+    fi
 fi
 
 if [ -d $HOME/homebrew ]; then

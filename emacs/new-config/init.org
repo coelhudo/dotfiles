@@ -5,7 +5,8 @@
 - Execute M-x org-babel-tangle to rewrite init.el
 
 #+begin_src elisp :tangle yes
-;; Do not modify this file. Modify init.org and call the function org-babel-tangle 
+  ;; Do not modify this file. Modify init.org and call the function org-babel-tangle
+  ;; TODO: make this file get generated automatically
 #+end_src
 
 * Init
@@ -17,24 +18,43 @@
   (setq package-install-upgrade-built-in t)
 #+end_src
 
-- Initial customizations
+** Get packages
+
 #+begin_src elisp :tangle yes
-;; disable some of the UI
-(setq inhibit-startup-message t)
-(tool-bar-mode -1)
-;; remember closed files
-(recentf-mode 1)
-;; minibuffer
-(setq history-length 25)
-(savehist-mode 1)
-;; remember cursor of opened file
-(save-place-mode 1)
-;; refresh buffer
-(global-auto-revert-mode 1)
-;; refresh non file buffers
-(setq global-auto-revert-non-file-buffers t)
-;; Ask before exiting
-(setq confirm-kill-emacs 'yes-or-no-p)
+    (use-package move-text
+      :ensure t)
+
+    (use-package elfeed
+      :ensure t)
+
+    (use-package flycheck
+      :ensure t
+      :init (global-flycheck-mode))
+#+end_src
+
+** Initial customizations
+
+#+begin_src elisp :tangle yes
+  ;; disable some of the UI
+  (setq inhibit-startup-message t)
+  (tool-bar-mode -1)
+  ;; remember closed files
+  (recentf-mode 1)
+  ;; minibuffer
+  (setq history-length 25)
+  (savehist-mode 1)
+  ;; remember cursor of opened file
+  (save-place-mode 1)
+  ;; refresh buffer
+  (global-auto-revert-mode 1)
+  ;; refresh non file buffers
+  (setq global-auto-revert-non-file-buffers t)
+  ;; Ask before exiting
+  (setq confirm-kill-emacs 'yes-or-no-p)
+  ;; Shows which function is the cursor in
+  (which-function-mode 1)
+  ;; Shows the next combo of keys
+  (which-key-mode 1)
 #+end_src
 
 * Customizations Variables
@@ -153,7 +173,9 @@
   ;; this adds a language server for c++.
   (with-eval-after-load 'eglot
     (add-to-list 'eglot-server-programs
-		 '(c++-mode . "ccls")))
+                 '(c++-mode . "ccls")))
+  # csharp-mode: omnisharp
+  # cproj should be xml
 #+end_src
 
 * Minibuffer 
@@ -291,6 +313,12 @@ GET /api/boards
     (add-hook 'python-base-mode-hook 'pet-mode -10))
 #+end_src
 
+** C#
+
+#+begin_src txt
+  eglot -> omonisharp
+#+end_src
+
 * Other
 
 ** Misc
@@ -361,11 +389,12 @@ GET /api/boards
 
 - Install using package-install function. Themes: solarized or monokai
 - Change fonts using the command below. Fonts need to be installed/available
+- set-frame-font can be used to set the font in Emacs.   
 
 #+begin_src elisp :tangle yes
   (load-theme 'monokai t) ;; for example
   (add-to-list 'default-frame-alist
-	       '(font . "Cascadia Mono-11"))
+               '(font . "Cascadia Mono-11"))
   (set-face-attribute 'mode-line nil :font "Cascadia Mono-10")
   (when (member "Symbola" (font-family-list))
     (set-fontset-font t 'unicode "Symbola" nil 'prepend))
