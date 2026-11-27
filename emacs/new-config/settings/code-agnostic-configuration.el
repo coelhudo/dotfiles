@@ -116,4 +116,17 @@
   :ensure t)
 (global-set-key (kbd "C-=") 'er/expand-region)
 
+;; auto revert buffer
+(use-package autorevert
+  :diminish
+  :ensure t
+  :config (auto-revert-mode 1))
+
+;; flycheck
+(use-package flycheck
+  :ensure t
+  :config
+  (add-hook 'after-init-hook #'global-flycheck-mode))
+
+
 (provide 'code-agnostic-configuration)

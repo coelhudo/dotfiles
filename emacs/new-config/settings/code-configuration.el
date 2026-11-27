@@ -13,14 +13,6 @@
 
 (add-hook 'eglot-managed-mode-hook #'my/eglot-capf)
 
-;; make eglot load automatically depending on the mode
-(add-hook 'python-mode-hook 'eglot-ensure)
-(add-hook 'python-ts-mode-hook 'eglot-ensure)
-(add-hook 'c++-mode-hook 'eglot-ensure)
-(add-hook 'c++-ts-mode-hook 'eglot-ensure)
-(add-hook 'c-mode-hook 'eglot-ensure)
-(add-hook 'c-ts-mode-hook 'eglot-ensure)
-
 ;; always retrieve the function from eglot; never use the cache
 (advice-add 'eglot-completion-at-point :around #'cape-wrap-buster)
 
@@ -30,5 +22,18 @@
   :ensure t
   :config
   (add-hook 'python-base-mode-hook 'pet-mode -10))
+
+;; web-mode
+(use-package web-mode
+  :mode ("\\.html\\'" "\\.cshtml\\'" "\\.razor\\'" "\\.vue\\'" "\\.tsx\\'" "\\.jsx\\'"))
+
+;; make eglot load automatically depending on the mode
+(add-hook 'python-mode-hook 'eglot-ensure)
+(add-hook 'python-ts-mode-hook 'eglot-ensure)
+(add-hook 'c++-mode-hook 'eglot-ensure)
+(add-hook 'c++-ts-mode-hook 'eglot-ensure)
+(add-hook 'c-mode-hook 'eglot-ensure)
+(add-hook 'c-ts-mode-hook 'eglot-ensure)
+(add-hook 'web-mode-hook 'eglot-ensure)
 
 (provide 'code-configuration)

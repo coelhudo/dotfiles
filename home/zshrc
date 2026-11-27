@@ -239,3 +239,7 @@ if whence -w direnv >/dev/null; then
     eval "$(direnv hook zsh)"
 fi
 
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/owner/.local/bin:$PATH"

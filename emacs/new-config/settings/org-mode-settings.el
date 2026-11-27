@@ -15,4 +15,26 @@
   (require 'org-roam-dailies)
   (org-roam-db-autosync-enable))
 
+(use-package verb
+  :ensure t)
+
+(use-package org
+  :ensure t
+  :init
+  (add-hook 'org-mode-hook 'turn-on-auto-fill)
+  (add-hook 'org-mode-hook #'(lambda ()(setq fill-column 90)))
+  :config
+  (setq org-image-actual-width nil)
+  (setq org-hide-emphasis-markers t)
+  (define-key org-mode-map (kbd "C-c C-r") verb-command-map)
+  :bind (("C-c l" . org-store-link)
+         ("C-c a" . org-agenda)
+         ("C-c c" . org-capture)
+         ("C-c b" . org-switchb))
+  :custom-face
+  (org-level-1 ((t (:inherit default :foreground "#FD971F" :height 1.1))))
+  (org-level-2 ((t (:inherit default :foreground "#A6E22E" :height 1.1))))
+  (org-level-3 ((t (:inherit default :foreground "#66D9EF" :height 1.1))))
+  (org-level-4 ((t (:inherit default :foreground "#E6DB74" :height 1.1)))))
+
 (provide 'org-mode-settings)
